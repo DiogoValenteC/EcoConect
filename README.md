@@ -1,61 +1,118 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+﻿# Eco Conect
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Uma comunidade para dar visibilidade a projetos de preservação ambiental e conectar pessoas que querem colaborar.**
 
-## About Laravel
+O Eco Conect é uma aplicação web dedicada à publicação e à descoberta de iniciativas voltadas à preservação do meio ambiente. A proposta é oferecer um espaço onde responsáveis por projetos possam apresentar suas ideias, compartilhar materiais e encontrar pessoas interessadas em contribuir.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+O projeto faz parte do meu portfólio de desenvolvimento web e reúne publicação de conteúdo, perfis de usuários e comunicação em uma aplicação construída com Laravel.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## A proposta
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Uma iniciativa ambiental precisa alcançar pessoas para ganhar apoio e reunir colaboradores. O Eco Conect foi pensado para facilitar esse encontro: quem desenvolve um projeto pode divulgá-lo em uma comunidade dedicada ao tema, enquanto visitantes podem conhecer iniciativas e entrar em contato com seus responsáveis.
 
-## Learning Laravel
+A plataforma busca:
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- Ampliar a visibilidade de projetos de preservação ambiental.
+- Organizar informações e materiais de cada iniciativa em uma página própria.
+- Aproximar responsáveis por projetos e possíveis colaboradores.
+- Incentivar a troca de conhecimento e a participação em ações ambientais.
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## Funcionalidades
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- **Publicação de projetos:** cadastro com título, resumo, descrição e link para o site da iniciativa.
+- **Materiais de divulgação:** inclusão de imagens, documentos PDF e links de vídeos.
+- **Descoberta de iniciativas:** listagem pública de projetos, busca por título e paginação.
+- **Página de cada projeto:** endereço baseado no título, com informações e materiais reunidos.
+- **Gestão de projetos:** área de projetos do usuário, com edição e exclusão controladas por permissões.
+- **Perfis públicos:** apresentação dos integrantes da comunidade.
+- **Mensagens entre usuários:** caixa de entrada e conversas para facilitar o contato.
+- **Autenticação e conta:** cadastro, login, recuperação de senha e edição de perfil.
 
-## Laravel Sponsors
+## Como a comunidade funciona
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+1. O visitante explora os projetos publicados e conhece suas propostas.
+2. Quem deseja divulgar uma iniciativa cria uma conta e publica o projeto com seus materiais.
+3. Pessoas interessadas consultam os perfis e usam as mensagens para conversar sobre possíveis colaborações.
 
-### Premium Partners
+## Tecnologias
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+| Camada | Tecnologias |
+| --- | --- |
+| Backend | PHP e Laravel 12 |
+| Interface | Blade, Tailwind CSS e Alpine.js |
+| Assets e ferramentas de frontend | Vite, JavaScript e npm |
+| Autenticação | Laravel Breeze |
+| Persistência | Eloquent ORM e migrations |
+| Tratamento de conteúdo HTML | Mews Purifier |
+| Testes | Pest PHP |
 
-## Contributing
+## Organização do código
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+A aplicação segue a estrutura MVC do Laravel. Controllers recebem as requisições, models representam os dados e views Blade compõem as páginas. O código também separa validações em Form Requests, regras de autorização em Policies e operações de mídia em um serviço próprio.
 
-## Code of Conduct
+```text
+app/
+├── Http/Controllers/   # Fluxos de projetos, perfis, mensagens e autenticação
+├── Http/Requests/      # Validação das entradas
+├── Models/            # Entidades e relacionamentos
+├── Policies/          # Regras de autorização
+└── Services/          # Operações de mídia
+ database/migrations/  # Estrutura do banco de dados
+ resources/views/      # Páginas e componentes Blade
+ routes/               # Rotas da aplicação
+ tests/                # Testes automatizados
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Executar localmente
 
-## Security Vulnerabilities
+Tenha PHP compatível com as dependências do `composer.lock`, Composer, Node.js com npm e PostgreSQL disponíveis. A busca por título utiliza o operador `ILIKE` do PostgreSQL, embora o `.env.example` venha configurado para SQLite.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Na pasta do projeto, instale as dependências:
 
-## License
+```sh
+composer install
+npm install
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Copie `.env.example` para `.env` e ajuste a configuração do banco para uma instância local. Exemplo:
+
+```dotenv
+APP_NAME="Eco Conect"
+APP_URL=http://localhost:8000
+DB_CONNECTION=pgsql
+DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_DATABASE=eco_conect
+DB_USERNAME=seu_usuario
+DB_PASSWORD=sua_senha
+```
+
+Crie o banco `eco_conect` no PostgreSQL e habilite a extensão `pdo_pgsql` no PHP. Depois, prepare a aplicação:
+
+```sh
+php artisan key:generate
+php artisan migrate
+php artisan storage:link
+```
+
+Inicie o servidor:
+
+```sh
+php artisan serve
+```
+
+Em outro terminal, inicie o Vite:
+
+```sh
+npm run dev
+```
+
+Acesse `http://localhost:8000`. Para testar recursos que enviam e-mail, o mailer `log` do `.env.example` registra as mensagens em `storage/logs/laravel.log`; o envio real depende da configuração de um serviço de e-mail.
+
+## Testes
+
+O repositório inclui testes com Pest para fluxos de autenticação e perfil. Para executar a suíte em um ambiente de testes configurado:
+
+```sh
+php artisan test
+```
